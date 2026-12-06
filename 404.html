@@ -500,7 +500,7 @@
 
       <div class="panel" id="panelClientPage">
         <h2>Página de cliente con link único — en vivo desde Firebase <span class="sub">— como la de MiTallerControl, una página solo para esta orden</span></h2>
-        <p class="hint" style="margin-top:-.4rem">Ya <strong>no hay que generar ni subir un archivo por cada cliente</strong>. Esta orden se guarda sola en <strong>Firestore</strong> (colección <code>ordenes</code>, documento = su código único) con todo: cliente, vehículo, tipo Servicio/Afinación o General/Amplia, estado, seguimiento con fecha y hora, revisión de 10 puntos solo en órdenes de Servicio / Afinación (en cotizaciones y en General / Amplia no se muestra), trabajos, totales, abonos, saldo, fotos y citas. El link de abajo abre la orden <strong>en vivo</strong>: si cambias el avance, un trabajo o un abono, el cliente lo ve actualizado sin que subas nada. Y sus botones <strong>Aprobar</strong> y <strong>Rechazar</strong> registran la respuesta <strong>en Firestore</strong> — a ti te llega aquí a la app — además de poder avisarte por WhatsApp.</p>
+        <p class="hint" style="margin-top:-.4rem">Esta orden se guarda sola en <strong>Firestore</strong> (colección <code>ordenes</code>, documento = su código único) con todo: cliente, vehículo, tipo Servicio/Afinación o General/Amplia, estado, seguimiento con fecha y hora, revisión de 10 puntos solo en órdenes de Servicio / Afinación (en cotizaciones y en General / Amplia no se muestra), trabajos, totales, abonos, saldo, fotos y citas. El link de abajo abre la orden <strong>en vivo</strong>: si cambias el avance, un trabajo o un abono, el cliente lo ve actualizado sin que subas nada. Y sus botones <strong>Aprobar</strong> y <strong>Rechazar</strong> registran la respuesta <strong>en Firestore</strong> — a ti te llega aquí a la app — además de poder avisarte por WhatsApp. <strong>Para la vista previa de WhatsApp</strong> sí necesitas la página de esta orden: genera el archivo con el botón naranja de abajo, súbelo a GitHub en la carpeta <code>presupuesto/</code> y comparte su link; esa página trae la tarjeta con logo, folio, total y cliente, y al abrirla lleva a la orden en vivo desde Firebase.</p>
         <div class="pagelink-box">
           <div style="font-size:.8rem;font-weight:700;color:var(--ink2)">CÓDIGO ÚNICO DE ESTA ORDEN (ID EN FIRESTORE)</div>
           <div class="code" id="pageCodeText">—</div>
@@ -508,6 +508,9 @@
           <div class="url"><a id="pagePublicLink" href="#" target="_blank" rel="noopener">—</a></div>
           <div class="url" id="pageFileName" style="margin-top:.35rem;color:var(--ink2)"></div>
           <div class="url" id="pageSyncInfo" style="margin-top:.35rem;font-weight:700"></div>
+          <button class="btn accent" id="btnGenWhatsAppPage" type="button" style="width:100%;justify-content:center;margin-top:.75rem;font-size:1rem;padding:.65rem .9rem">Generar página con vista previa para WhatsApp (.html)</button>
+          <p class="hint" style="margin:.5rem 0 0">Descarga <strong id="waPageFileName">esta orden.html</strong> con solo esta orden: etiquetas Open Graph con el logo de Garage ASR, título «Presupuesto Garage ASR» y el texto de presupuesto, con folio, total y nombre del cliente cuando estén disponibles. Súbelo a GitHub en la carpeta <code>presupuesto/</code> y comparte ese link por WhatsApp para que se vea la tarjeta. Al abrirse, la página redirige y carga la orden en vivo desde Firebase.</p>
+          <span class="pdf-msg" id="msgWaPage" role="status"></span>
         </div>
         <div class="qr-box" id="qrEditorBox">
           <div class="qr-imgwrap"><img id="qrEditorImg" alt="Código QR de esta orden: escanéalo para ver la orden en vivo" /></div>
@@ -532,12 +535,12 @@
         <details style="margin-top:.8rem">
           <summary style="font-weight:700;cursor:pointer;min-height:2.25rem">Cómo funciona ahora y el único ajuste en GitHub (una sola vez)</summary>
           <ol class="steps" style="margin-top:.6rem">
-            <li><strong>Por cliente no subes nada.</strong> Al guardar la orden, la app la sube sola a Firebase. Si no hay internet, queda guardada en tu teléfono y se sube sola cuando vuelva la conexión (arriba verás «Sincronizado con Firebase»).</li>
+            <li><strong>Para el link en vivo no subes nada por cliente.</strong> Al guardar la orden, la app la sube sola a Firebase. Si no hay internet, queda guardada en tu teléfono y se sube sola cuando vuelva la conexión (arriba verás «Sincronizado con Firebase»). La única excepción es la vista previa de WhatsApp, que sí usa la página generada por orden (último paso).</li>
             <li><strong>Manda el link:</strong> toca <strong>«Copiar link»</strong> o <strong>«Enviar link por WhatsApp al cliente»</strong>. Queda así: <code>alfonsosaure-design.github.io/garage-asr/presupuesto/&lt;código&gt;.html</code></li>
             <li><strong>Ajuste único en GitHub (solo la primera vez):</strong> para que ese link abra algo, sube <strong>una sola vez</strong> el archivo actualizado de esta app a tu repositorio <strong>github.com/alfonsosaure-design/garage-asr</strong> con el nombre <code>404.html</code> en la raíz (además de guardarlo como la app que ya usas). GitHub Pages muestra ese archivo cuando el cliente abre <code>presupuesto/&lt;código&gt;.html</code>, y la app lee el código del link y trae la orden en vivo desde Firestore. Ese paso se hace <strong>una vez para todos los clientes</strong>, no por orden.</li>
             <li><strong>Si la orden cambia</strong> (avance, otro trabajo, un abono): no haces nada en GitHub. Guardas en la app, se sincroniza a Firestore y el cliente ve lo nuevo en el mismo link.</li>
             <li><strong>Aprobación del cliente:</strong> en su página, <strong>Aprobar / Rechazar</strong> se guarda en Firestore con fecha y hora; la cotización cambia a Aprobada o Rechazada aquí en tu app en cuanto haya conexión.</li>
-            <li><strong>Vista previa en WhatsApp:</strong> esta app ya trae las etiquetas Open Graph (título, descripción e imagen). Al pegar el link en WhatsApp se muestra una tarjeta con el logo de Garage ASR (icon-512.png), el título <strong>«Presupuesto Garage ASR»</strong> o <strong>«Orden de servicio Garage ASR»</strong> y el texto <em>«Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.»</em> Para que se vea, sube a GitHub el archivo actualizado como <code>index.html</code> y también como <code>404.html</code>, y deja en la raíz el <code>icon-512.png</code> que ya tienes. WhatsApp a veces tarda en refrescar la vista previa de un link que ya se compartió antes.</li>
+            <li><strong>Vista previa en WhatsApp:</strong> el link en vivo solo puede no mostrar tarjeta, porque GitHub responde con la página 404 y WhatsApp no la lee. Por eso, para compartir por WhatsApp, toca arriba <strong>«Generar página con vista previa para WhatsApp (.html)»</strong>: descarga un archivo <code>&lt;código&gt;.html</code> con solo esta orden, con las etiquetas Open Graph del logo de Garage ASR (icon-512.png), el título <strong>«Presupuesto Garage ASR»</strong>, el texto <em>«Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.»</em> y, cuando estén disponibles, el folio, el total y el nombre del cliente. Súbelo a GitHub en la carpeta <code>presupuesto/</code>, deja en la raíz el <code>icon-512.png</code> que ya tienes, espera 1–2 minutos y comparte ese link: WhatsApp mostrará la tarjeta y, al abrirla, la página redirige a la orden en vivo desde Firebase. WhatsApp a veces tarda en refrescar la vista previa de un link que ya se compartió antes.</li>
           </ol>
           <p class="hint">Tu base de datos está en <strong>modo de prueba</strong>: Firebase lo cierra a los 30 días si no ajustas las reglas. Antes de que venza, en la consola de Firebase → Firestore Database → Reglas, déjalas en lectura/escritura para la colección <code>ordenes</code> y <code>citas</code>, o pide ayuda para dejarlas fijas.</p>
         </details>
@@ -1685,14 +1688,16 @@ function renderQrEditor(){
   var d = getDoc(currentId); if(!d) return;
   setQrElements(document.getElementById("qrEditorImg"), document.getElementById("qrEditorUrl"), document.getElementById("btnDownloadQr"), d);
 }
-var pageBlobUrl=null, pageBlobDocId=null, pageBlobStamp=0, pageMsg="", pageErr=false, pageBusy=false;
+var pageBlobUrl=null, pageBlobDocId=null, pageBlobStamp=0, pageMsg="", pageErr=false, pageBusy=false, waPageMsg="", waPageErr=false;
 function renderPagePanel(){
   var d=getDoc(currentId); if(!d) return;
   var code=ensurePageCode(d,true);
   var url=publicPageUrl(d);
   var ct=document.getElementById("pageCodeText"); if(ct) ct.textContent=code;
   var lk=document.getElementById("pagePublicLink"); if(lk){ lk.textContent=url; lk.href=url; }
-  var fn=document.getElementById("pageFileName"); if(fn) fn.textContent="Se abre en vivo desde Firestore (colección ordenes, documento "+code+"). Sin subir archivos por cliente.";
+  var fn=document.getElementById("pageFileName"); if(fn) fn.textContent="Se abre en vivo desde Firestore (colección ordenes, documento "+code+"). Para la vista previa de WhatsApp, sube el archivo generado abajo a la carpeta presupuesto/ de GitHub.";
+  var wf=document.getElementById("waPageFileName"); if(wf) wf.textContent=code+".html";
+  var wm=document.getElementById("msgWaPage"); if(wm){ wm.textContent=waPageMsg; wm.className="pdf-msg"+(waPageMsg?(waPageErr?" err":" ok"):""); }
   var ex=document.getElementById("pageExampleName"); if(ex) ex.textContent=code+".html";
   var si=document.getElementById("pageSyncInfo");
   if(si){
@@ -1854,6 +1859,86 @@ function buildClientPageHtml(d, logoDataUrl){
     +'<footer>GARAGE ASR — Mecánica Automotriz'+(contactLine?"<br>"+esc(contactLine):"")+'<br>Folio '+esc(d.folio)+' · Código de esta página:<br><span class="code">'+esc(code)+'</span><br><span class="code">'+esc(url)+'</span></footer>'
     +"</div>\n</body>\n</html>";
   return html;
+}
+/* ---------------- Página por orden para vista previa de WhatsApp ----------------
+   Genera UN archivo <código>.html con solo esta orden. WhatsApp no ejecuta
+   la app ni sigue el 404 de GitHub Pages, por eso el link en vivo solo no
+   muestra tarjeta: este archivo sí existe como página real (se sube a
+   GitHub en presupuesto/), trae las Open Graph con logo, título y texto
+   fijos de presupuesto más folio, total y cliente, y al abrirse en un
+   navegador redirige a la app con ?codigo=<código>, que carga la orden
+   en vivo desde Firebase (Firestore). */
+function buildWhatsAppPreviewPageHtml(d){
+  var t=totals(d);
+  var code=ensurePageCode(d,false);
+  var liveUrl=publicPageUrl(d);
+  var liveAppUrl="https://alfonsosaure-design.github.io/garage-asr/?codigo="+encodeURIComponent(code);
+  var ogImage="https://alfonsosaure-design.github.io/garage-asr/icon-512.png";
+  var ogTitle="Presupuesto Garage ASR";
+  var baseDesc="Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.";
+  var detailParts=[];
+  if(d.folio) detailParts.push("Folio "+d.folio);
+  if(t && isFinite(t.total)) detailParts.push("Total "+money(t.total));
+  if(d.client) detailParts.push("Cliente: "+d.client);
+  var ogDesc=baseDesc+(detailParts.length?(" "+detailParts.join(" · ")+"."):"");
+  var vehicle="";
+  try{ vehicle=vehicleLine(d)||""; }catch(e){ vehicle=""; }
+  var detailRows=""
+    +(d.folio?'<p style="margin:.35rem 0"><strong>Folio:</strong> '+esc(d.folio)+'</p>':"")
+    +'<p style="margin:.35rem 0"><strong>Total:</strong> '+esc(money(t.total))+'</p>'
+    +(d.client?'<p style="margin:.35rem 0"><strong>Cliente:</strong> '+esc(d.client)+'</p>':"")
+    +(vehicle?'<p style="margin:.35rem 0"><strong>Vehículo:</strong> '+esc(vehicle)+(d.plates?" · Placas "+esc(d.plates):"")+'</p>':"");
+  var css="*{box-sizing:border-box}body{margin:0;background:#f2f2f0;color:#17181a;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}"
+    +".wrap{max-width:640px;margin:0 auto;padding:28px 16px 40px;text-align:center}"
+    +".logo{width:180px;max-width:70%;height:auto;border-radius:12px;background:#111214;padding:10px}"
+    +"h1{font-size:26px;margin:18px 0 8px}.desc{font-size:17px;color:#333;margin:0 0 14px}"
+    +".card{background:#fff;border:1px solid #d8d8d3;border-radius:12px;padding:16px 18px;text-align:left;margin:16px 0}"
+    +".btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;background:#e07b00;color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:12px 16px;margin-top:16px}"
+    +".hint{color:#55585e;font-size:14px;margin-top:14px}.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;color:#55585e}";
+  var html="<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+    +"<title>"+esc(ogTitle)+"</title>\n"
+    +"<meta name=\"description\" content=\""+esc(ogDesc)+"\">\n"
+    +"<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"Garage ASR\">\n<meta property=\"og:locale\" content=\"es_MX\">\n"
+    +"<meta property=\"og:title\" content=\""+esc(ogTitle)+"\">\n"
+    +"<meta property=\"og:description\" content=\""+esc(ogDesc)+"\">\n"
+    +"<meta property=\"og:image\" content=\""+ogImage+"\">\n<meta property=\"og:image:secure_url\" content=\""+ogImage+"\">\n<meta property=\"og:image:type\" content=\"image/png\">\n<meta property=\"og:image:width\" content=\"512\">\n<meta property=\"og:image:height\" content=\"512\">\n<meta property=\"og:image:alt\" content=\"Garage ASR — Mecánica Automotriz\">\n"
+    +"<meta property=\"og:url\" content=\""+esc(liveUrl)+"\">\n"
+    +"<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:title\" content=\""+esc(ogTitle)+"\">\n<meta name=\"twitter:description\" content=\""+esc(ogDesc)+"\">\n<meta name=\"twitter:image\" content=\""+ogImage+"\">\n<meta name=\"twitter:image:alt\" content=\"Garage ASR — Mecánica Automotriz\">\n"
+    +"<meta http-equiv=\"refresh\" content=\"3;url="+esc(liveAppUrl)+"\">\n"
+    +"<style>"+css+"</style>\n"
+    +"<script>window.addEventListener('load',function(){setTimeout(function(){window.location.replace(\""+liveAppUrl+"\");},500);});<\/script>\n"
+    +"</head>\n<body>\n"
+    +'<div class="wrap">'
+    +'<img class="logo" src="'+ogImage+'" alt="Garage ASR — Mecánica Automotriz">'
+    +"<h1>"+esc(ogTitle)+"</h1>"
+    +'<p class="desc">'+esc(baseDesc)+'</p>'
+    +'<div class="card">'+detailRows+'<p class="hint" style="margin:.6rem 0 0">Abriendo tu orden en vivo desde Firebase… Si no se abre sola, toca el botón.</p></div>'
+    +'<a class="btn" href="'+esc(liveAppUrl)+'">Ver mi orden en vivo</a>'
+    +'<p class="hint">GARAGE ASR — Mecánica Automotriz<br><span class="code">'+esc(liveUrl)+'</span></p>'
+    +"</div>\n</body>\n</html>";
+  return html;
+}
+function downloadWhatsAppPreviewPage(){
+  var d=collectEditor(); if(!d) return;
+  ensurePageCode(d,false); d.updatedAt=Date.now(); save();
+  var fileName=pageFileName(d);
+  try{
+    var html=buildWhatsAppPreviewPageHtml(d);
+    var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download=fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },5000);
+    waPageErr=false;
+    waPageMsg="✓ Página descargada: "+fileName+". Súbela a GitHub en la carpeta presupuesto/ y comparte su link por WhatsApp: ahí se verá la tarjeta con el logo, el folio, el total y el cliente, y al abrirla cargará la orden en vivo desde Firebase.";
+    renderPagePanel();
+    toast("Página para WhatsApp descargada: "+fileName);
+  }catch(e){
+    waPageErr=true;
+    waPageMsg="No se pudo generar la página. Inténtalo de nuevo; la orden sigue guardada en el teléfono.";
+    renderPagePanel();
+  }
 }
 function generateClientPage(){
   var d=collectEditor(); if(!d) return;
@@ -3029,6 +3114,7 @@ document.getElementById("btnShare").addEventListener("click",function(){ var d=c
 document.getElementById("btnShareTop").addEventListener("click",function(){ var d=collectEditor(); save(); shareWhatsApp(d); });
 document.getElementById("btnClientViewTop").addEventListener("click",function(){ collectEditor(); save(); openClientView(currentId); });
 document.getElementById("btnPageTop").addEventListener("click",function(){ collectEditor(); save(); renderPagePanel(); var p=document.getElementById("panelClientPage"); if(p) p.scrollIntoView({behavior:"smooth",block:"start"}); });
+var btnWaPg=document.getElementById("btnGenWhatsAppPage"); if(btnWaPg) btnWaPg.addEventListener("click",function(){ downloadWhatsAppPreviewPage(); });
 document.getElementById("btnGenPage").addEventListener("click",function(){ generateClientPage(); });
 document.getElementById("btnGenPageSticky").addEventListener("click",function(){ generateClientPage(); });
 var bgpC=document.getElementById("btnGenPageClient"); if(bgpC) bgpC.addEventListener("click",function(){ var d=getDoc(currentId); if(d){ openEditor(d.id); setTimeout(function(){ generateClientPage(); },60); } });
