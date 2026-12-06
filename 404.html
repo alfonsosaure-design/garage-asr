@@ -5,7 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Órdenes Garage ASR — Conectada a Firebase</title>
+<title>Presupuesto Garage ASR — Orden de servicio Garage ASR</title>
+<meta name="description" content="Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio." />
+<!-- Vista previa al compartir por WhatsApp / redes (Open Graph) — esta misma página es la app, la página principal y la página en vivo del cliente (404.html en GitHub Pages), por eso las etiquetas van aquí con texto e imagen genéricos de Garage ASR. En la página generada por orden y al cargar la orden en vivo, el título y la descripción se actualizan con el folio, el total y el nombre del cliente. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Garage ASR" />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:title" content="Presupuesto Garage ASR" />
+<meta property="og:description" content="Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio." />
+<meta property="og:image" content="https://alfonsosaure-design.github.io/garage-asr/icon-512.png" />
+<meta property="og:image:secure_url" content="https://alfonsosaure-design.github.io/garage-asr/icon-512.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:image:alt" content="Garage ASR — Mecánica Automotriz" />
+<meta property="og:url" content="https://alfonsosaure-design.github.io/garage-asr/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Presupuesto Garage ASR" />
+<meta name="twitter:description" content="Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio." />
+<meta name="twitter:image" content="https://alfonsosaure-design.github.io/garage-asr/icon-512.png" />
+<meta name="twitter:image:alt" content="Garage ASR — Mecánica Automotriz" />
 <style>
   :root{
     --bg:#f2f2f0; --surface:#ffffff; --surface2:#e9e9e6; --ink:#17181a; --ink2:#55585e;
@@ -518,6 +537,7 @@
             <li><strong>Ajuste único en GitHub (solo la primera vez):</strong> para que ese link abra algo, sube <strong>una sola vez</strong> el archivo actualizado de esta app a tu repositorio <strong>github.com/alfonsosaure-design/garage-asr</strong> con el nombre <code>404.html</code> en la raíz (además de guardarlo como la app que ya usas). GitHub Pages muestra ese archivo cuando el cliente abre <code>presupuesto/&lt;código&gt;.html</code>, y la app lee el código del link y trae la orden en vivo desde Firestore. Ese paso se hace <strong>una vez para todos los clientes</strong>, no por orden.</li>
             <li><strong>Si la orden cambia</strong> (avance, otro trabajo, un abono): no haces nada en GitHub. Guardas en la app, se sincroniza a Firestore y el cliente ve lo nuevo en el mismo link.</li>
             <li><strong>Aprobación del cliente:</strong> en su página, <strong>Aprobar / Rechazar</strong> se guarda en Firestore con fecha y hora; la cotización cambia a Aprobada o Rechazada aquí en tu app en cuanto haya conexión.</li>
+            <li><strong>Vista previa en WhatsApp:</strong> esta app ya trae las etiquetas Open Graph (título, descripción e imagen). Al pegar el link en WhatsApp se muestra una tarjeta con el logo de Garage ASR (icon-512.png), el título <strong>«Presupuesto Garage ASR»</strong> o <strong>«Orden de servicio Garage ASR»</strong> y el texto <em>«Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.»</em> Para que se vea, sube a GitHub el archivo actualizado como <code>index.html</code> y también como <code>404.html</code>, y deja en la raíz el <code>icon-512.png</code> que ya tienes. WhatsApp a veces tarda en refrescar la vista previa de un link que ya se compartió antes.</li>
           </ol>
           <p class="hint">Tu base de datos está en <strong>modo de prueba</strong>: Firebase lo cierra a los 30 días si no ajustas las reglas. Antes de que venza, en la consola de Firebase → Firestore Database → Reglas, déjalas en lectura/escritura para la colección <code>ordenes</code> y <code>citas</code>, o pide ayuda para dejarlas fijas.</p>
         </details>
@@ -1794,8 +1814,19 @@ function buildClientPageHtml(d, logoDataUrl){
     +".abtn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-weight:900;font-size:17px;text-decoration:none;padding:12px;text-align:center}"
     +".abtn.ok{background:#1e7d46;color:#fff}.abtn.no{background:#fff;color:#b3261e;border:2px solid #b3261e}"
     +"footer{color:#55585e;font-size:13px;text-align:center;margin-top:18px;line-height:1.6}.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}";
+  var ogImage="https://alfonsosaure-design.github.io/garage-asr/icon-512.png";
+  var ogTitle=((isQuote?"Presupuesto Garage ASR":"Orden de servicio Garage ASR")+(d.folio?" — "+d.folio:"")+(d.client?" — "+d.client:""));
+  var ogDesc=("Te compartimos "+(isQuote?"el presupuesto":"tu orden")+" de Garage ASR"+(d.folio?" "+d.folio:"")+(d.client?" para "+d.client:"")+" por "+money(t.total)+". Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.");
   var html="<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-    +"<title>Garage ASR — "+esc(d.folio)+" — "+esc(d.client||"Cliente")+"</title>\n<style>"+css+"</style>\n</head>\n<body>\n"
+    +"<title>"+esc(ogTitle)+"</title>\n"
+    +"<meta name=\"description\" content=\""+esc(ogDesc)+"\">\n"
+    +"<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"Garage ASR\">\n<meta property=\"og:locale\" content=\"es_MX\">\n"
+    +"<meta property=\"og:title\" content=\""+esc(ogTitle)+"\">\n"
+    +"<meta property=\"og:description\" content=\""+esc(ogDesc)+"\">\n"
+    +"<meta property=\"og:image\" content=\""+ogImage+"\">\n<meta property=\"og:image:secure_url\" content=\""+ogImage+"\">\n<meta property=\"og:image:type\" content=\"image/png\">\n<meta property=\"og:image:width\" content=\"512\">\n<meta property=\"og:image:height\" content=\"512\">\n<meta property=\"og:image:alt\" content=\"Garage ASR — Mecánica Automotriz\">\n"
+    +"<meta property=\"og:url\" content=\""+esc(url)+"\">\n"
+    +"<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:title\" content=\""+esc(ogTitle)+"\">\n<meta name=\"twitter:description\" content=\""+esc(ogDesc)+"\">\n<meta name=\"twitter:image\" content=\""+ogImage+"\">\n<meta name=\"twitter:image:alt\" content=\"Garage ASR — Mecánica Automotriz\">\n"
+    +"<style>"+css+"</style>\n</head>\n<body>\n"
     +"<header>"+logoHtml+(contactLine?'<div class="contact">'+esc(contactLine)+'</div>':"")+"</header>\n"
     +'<div class="wrap">'
     +'<div class="titlebar"><span class="folio">'+esc(docKindLabel)+" "+esc(d.folio)+'</span><span class="pill">'+esc(d.status)+'</span></div>'
@@ -1877,7 +1908,7 @@ function waPageLink(){
   var t=totals(d);
   var url=publicPageUrl(d);
   var kindWord=d.kind==="quote"?"presupuesto":"orden";
-  var txt="Hola "+(d.client||"")+", te compartimos "+(d.kind==="quote"?"el presupuesto":"tu orden")+" de *Garage ASR* por un total de *"+money(t.total)+"*.\n\nRevísalo y apruébalo aquí:\n"+url+"\n\n¡Gracias por confiar en nosotros! 🔧";
+  var txt="Hola "+(d.client||"")+", te compartimos "+(d.kind==="quote"?"el presupuesto":"tu orden")+" de *Garage ASR*"+(d.folio?" *"+d.folio+"*":"")+" por un total de *"+money(t.total)+"*.\n\nRevisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio:\n"+url+"\n\n¡Gracias por confiar en nosotros! 🔧";
   var ph=digits(d.phone); if(ph&&ph.length===10) ph="52"+ph;
   window.open("https://wa.me/"+(ph?ph:"")+"?text="+encodeURIComponent(txt),"_blank");
   toast(ph?"Abriendo WhatsApp con el link de la "+kindWord+" para "+d.client+"…":"Abriendo WhatsApp: elige el chat del cliente para enviarle el link.");
@@ -3152,6 +3183,43 @@ document.getElementById("f_qstatus").addEventListener("change",function(){
    el 404.html) — la app entra en modo cliente: NO muestra el taller, solo
    esa orden, leída en vivo desde Firestore, y Aprobar/Rechazar se guardan
    en Firestore. */
+/* Vista previa al compartir (Open Graph / Twitter Card): actualiza título,
+   descripción, imagen y URL de esta página. En la página en vivo (404.html)
+   se llama al cargar la orden, para que el título y la descripción lleven
+   el folio, el total y el nombre del cliente cuando estén disponibles. */
+function updateSharePreview(d, code){
+  try{
+    var isQ = !!(d && d.kind === "quote");
+    var baseTitle = isQ ? "Presupuesto Garage ASR" : "Orden de servicio Garage ASR";
+    var folio = d && d.folio ? String(d.folio) : "";
+    var client = d && d.client ? String(d.client) : "";
+    var totalTxt = "";
+    if(d){ try{ totalTxt = money(totals(d).total); }catch(e){ totalTxt = ""; } }
+    var title = baseTitle + (folio ? " — " + folio : "") + (client ? " — " + client : "");
+    var desc;
+    if(d && (folio || client)){
+      desc = "Te compartimos " + (isQ ? "el presupuesto" : "tu orden") + " de Garage ASR" + (folio ? " " + folio : "") + (client ? " para " + client : "") + (totalTxt ? " por " + totalTxt : "") + ". Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.";
+    } else {
+      desc = "Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.";
+    }
+    var shareUrl = code ? ("https://alfonsosaure-design.github.io/garage-asr/presupuesto/" + code + ".html") : "https://alfonsosaure-design.github.io/garage-asr/";
+    var shareImg = "https://alfonsosaure-design.github.io/garage-asr/icon-512.png";
+    if(d) document.title = title;
+    function setMeta(selector, attr, name, val){
+      var el = document.querySelector(selector);
+      if(!el){ el = document.createElement("meta"); el.setAttribute(attr, name); document.head.appendChild(el); }
+      el.setAttribute("content", val);
+    }
+    setMeta('meta[name="description"]', "name", "description", desc);
+    setMeta('meta[property="og:title"]', "property", "og:title", title);
+    setMeta('meta[property="og:description"]', "property", "og:description", desc);
+    setMeta('meta[property="og:image"]', "property", "og:image", shareImg);
+    setMeta('meta[property="og:url"]', "property", "og:url", shareUrl);
+    setMeta('meta[name="twitter:title"]', "name", "twitter:title", title);
+    setMeta('meta[name="twitter:description"]', "name", "twitter:description", desc);
+    setMeta('meta[name="twitter:image"]', "name", "twitter:image", shareImg);
+  }catch(e){}
+}
 function getClientCodeFromUrl(){
   try{
     var q = new URLSearchParams(window.location.search || "");
@@ -3175,6 +3243,7 @@ function lcShopWa(d, text){
   return "https://wa.me/" + (ph ? ph : "") + "?text=" + encodeURIComponent(text);
 }
 function renderLiveClient(d){
+  updateSharePreview(d, clientCode);
   var loading = document.getElementById("lc_loading");
   var body = document.getElementById("lc_body");
   if(loading) loading.style.display = "none";
@@ -3295,7 +3364,8 @@ function enterClientMode(code){
   clientMode = true; clientCode = code;
   var app = document.querySelector(".app"); if(app) app.style.display = "none";
   var root = document.getElementById("liveClientRoot"); if(root) root.style.display = "";
-  document.title = "Garage ASR — Tu orden";
+  document.title = "Presupuesto Garage ASR — Orden de servicio Garage ASR";
+  updateSharePreview(null, code);
   var loading = document.getElementById("lc_loading");
   if(!fbInit()){
     if(loading) loading.innerHTML = "<strong>No pudimos conectar con el servidor.</strong><br>Revisa tu internet y recarga la página. Tu orden sigue guardada en el taller.";
