@@ -331,7 +331,7 @@
       </div>
       <div class="filters" id="filters"></div>
       <div class="filters" id="typeFilters" style="margin-top:-.4rem"></div>
-      <p class="hint" id="typeHint" style="margin:-.3rem 0 .9rem">Órdenes de <strong>Servicio / Afinación</strong>: hoja rápida de mantenimiento. Órdenes <strong>Generales / Amplias</strong>: para reparaciones y trabajos de todo tipo, con revisión amplia y más espacio para diagnóstico y alcance.</p>
+      <p class="hint" id="typeHint" style="margin:-.3rem 0 .9rem">Órdenes de <strong>Servicio / Afinación</strong>: hoja rápida de mantenimiento, con revisión de recepción de 10 puntos. Órdenes <strong>Generales / Amplias</strong>: para reparaciones y trabajos de todo tipo, sin revisión de puntos, con más espacio para diagnóstico y alcance. Las cotizaciones tampoco llevan revisión de puntos.</p>
       <div id="readyAlert" style="display:none"></div>
       <div class="cards" id="cards"></div>
       <div class="empty" id="emptyState" style="display:none"></div>
@@ -360,7 +360,7 @@
           <button type="button" class="type-card" id="typeCardGeneral">
             <span class="type-tag">Reparación y trabajos variados</span>
             <strong>General / Amplia</strong>
-            <span>Para todo lo demás: motor, transmisión, clutch, suspensión, eléctrico, fallas y reparaciones mayores. Revisión amplia de 18 puntos, alcance del trabajo, fecha prometida y garantía.</span>
+            <span>Para todo lo demás: motor, transmisión, clutch, suspensión, eléctrico, fallas y reparaciones mayores. Sin revisión de puntos: alcance del trabajo, fecha prometida y garantía.</span>
           </button>
         </div>
         <p class="hint" style="margin:.6rem 0 0">Puedes cambiar el tipo aquí mismo; los datos que ya escribiste no se borran.</p>
@@ -418,8 +418,10 @@
       </div>
 
       <div class="panel">
-        <h2 id="checkPanelTitle">Revisión de recepción <span class="sub">— toca cada punto para marcar Bien o A revisar</span></h2>
-        <div class="checkgrid" id="checkGrid"></div>
+        <div id="checkSection">
+          <h2 id="checkPanelTitle">Revisión de recepción — Servicio / Afinación <span class="sub">— toca cada punto para marcar Bien o A revisar</span></h2>
+          <div class="checkgrid" id="checkGrid"></div>
+        </div>
         <div class="field" style="margin-top:.9rem"><label for="f_diag">Diagnóstico</label><textarea id="f_diag" placeholder="Lo que se encontró al revisar el vehículo…"></textarea></div>
       </div>
 
@@ -467,7 +469,7 @@
 
       <div class="panel" id="panelClientPage">
         <h2>Página de cliente con link único — en vivo desde Firebase <span class="sub">— como la de MiTallerControl, una página solo para esta orden</span></h2>
-        <p class="hint" style="margin-top:-.4rem">Ya <strong>no hay que generar ni subir un archivo por cada cliente</strong>. Esta orden se guarda sola en <strong>Firestore</strong> (colección <code>ordenes</code>, documento = su código único) con todo: cliente, vehículo, tipo Servicio/Afinación o General/Amplia, estado, seguimiento con fecha y hora, revisión completa (10 o 18 puntos), trabajos, totales, abonos, saldo, fotos y citas. El link de abajo abre la orden <strong>en vivo</strong>: si cambias el avance, un trabajo o un abono, el cliente lo ve actualizado sin que subas nada. Y sus botones <strong>Aprobar</strong> y <strong>Rechazar</strong> registran la respuesta <strong>en Firestore</strong> — a ti te llega aquí a la app — además de poder avisarte por WhatsApp.</p>
+        <p class="hint" style="margin-top:-.4rem">Ya <strong>no hay que generar ni subir un archivo por cada cliente</strong>. Esta orden se guarda sola en <strong>Firestore</strong> (colección <code>ordenes</code>, documento = su código único) con todo: cliente, vehículo, tipo Servicio/Afinación o General/Amplia, estado, seguimiento con fecha y hora, revisión de 10 puntos solo en órdenes de Servicio / Afinación (en cotizaciones y en General / Amplia no se muestra), trabajos, totales, abonos, saldo, fotos y citas. El link de abajo abre la orden <strong>en vivo</strong>: si cambias el avance, un trabajo o un abono, el cliente lo ve actualizado sin que subas nada. Y sus botones <strong>Aprobar</strong> y <strong>Rechazar</strong> registran la respuesta <strong>en Firestore</strong> — a ti te llega aquí a la app — además de poder avisarte por WhatsApp.</p>
         <div class="pagelink-box">
           <div style="font-size:.8rem;font-weight:700;color:var(--ink2)">CÓDIGO ÚNICO DE ESTA ORDEN (ID EN FIRESTORE)</div>
           <div class="code" id="pageCodeText">—</div>
@@ -646,7 +648,7 @@
         <span class="pdf-msg" id="msgPdfSheet" role="status"></span>
       </div>
       <div class="sheetpage" id="sheetBox"></div>
-      <p class="hint" style="margin-top:.8rem">Esta es la <strong>hoja completa / ticket final</strong>: trae todos los datos según el tipo de orden — cliente y vehículo, motivo, <strong>la revisión completa</strong> (10 puntos en Servicio/Afinación, 18 puntos en General/Amplia), y en las generales también categoría, alcance, fecha prometida y garantía, además de diagnóstico, trabajos, totales, avance, fotos y firmas. Con <strong>«Descargar PDF»</strong> se genera el archivo de esta hoja: si en tu teléfono no se descarga solo, toca <strong>«Abrir PDF»</strong> y desde el navegador guárdalo o mándalo por WhatsApp como archivo adjunto. Con <strong>«Compartir PDF»</strong> lo mandas directo a la app que elijas. Ese PDF es el que le sirve al cliente como su ticket / orden final. La hoja y el PDF traen el <strong>código QR de esta orden</strong> con el texto «Escanea para ver tu orden»: al escanearlo se abre el link en vivo del cliente.</p>
+      <p class="hint" style="margin-top:.8rem">Esta es la <strong>hoja completa / ticket final</strong>: trae todos los datos según el tipo de orden — cliente y vehículo, motivo, <strong>la revisión completa de 10 puntos solo en Servicio / Afinación</strong> (en cotizaciones y en General / Amplia no aparece), y en las generales también categoría, alcance, fecha prometida y garantía, además de diagnóstico, trabajos, totales, avance, fotos y firmas. Con <strong>«Descargar PDF»</strong> se genera el archivo de esta hoja: si en tu teléfono no se descarga solo, toca <strong>«Abrir PDF»</strong> y desde el navegador guárdalo o mándalo por WhatsApp como archivo adjunto. Con <strong>«Compartir PDF»</strong> lo mandas directo a la app que elijas. Ese PDF es el que le sirve al cliente como su ticket / orden final. La hoja y el PDF traen el <strong>código QR de esta orden</strong> con el texto «Escanea para ver tu orden»: al escanearlo se abre el link en vivo del cliente.</p>
     </section>
 
     <!-- ============ CITAS ============ -->
@@ -718,9 +720,9 @@
       <div class="panel">
         <h2>Cómo compartir la orden con el cliente</h2>
         <ol style="margin:.2rem 0;padding-left:1.2rem">
-          <li style="margin-bottom:.45rem">Abre la orden y toca <strong>Compartir por WhatsApp</strong>: se abre WhatsApp con el resumen ya escrito (folio, vehículo, estado, avance, revisión de puntos, total y saldo) listo para enviar al teléfono del cliente que guardaste.</li>
-          <li style="margin-bottom:.45rem">Para que vea <strong>todos los datos</strong>, abre la <strong>Hoja completa / Ticket final (PDF)</strong> y toca <strong>«Descargar PDF»</strong>: se genera el archivo con la revisión completa según el tipo (10 puntos en Servicio, 18 en General), diagnóstico, trabajos, totales, avance, fotos y firmas. Si no se descarga solo, toca <strong>«Abrir PDF»</strong> y desde el navegador guárdalo o mándalo por WhatsApp como archivo adjunto; le sirve al cliente como ticket / orden final.</li>
-          <li>Con <strong>Vista del cliente</strong> le muestras la orden en tu pantalla tal como la vería él: estado, avance con historial, revisión completa de puntos, trabajos, totales y fotos, sin tus notas internas.</li>
+          <li style="margin-bottom:.45rem">Abre la orden y toca <strong>Compartir por WhatsApp</strong>: se abre WhatsApp con el resumen ya escrito (folio, vehículo, estado, avance, revisión de puntos solo en Servicio / Afinación, total y saldo) listo para enviar al teléfono del cliente que guardaste.</li>
+          <li style="margin-bottom:.45rem">Para que vea <strong>todos los datos</strong>, abre la <strong>Hoja completa / Ticket final (PDF)</strong> y toca <strong>«Descargar PDF»</strong>: se genera el archivo con la revisión de 10 puntos solo si es orden de Servicio / Afinación (en cotizaciones y en General / Amplia no aparece), diagnóstico, trabajos, totales, avance, fotos y firmas. Si no se descarga solo, toca <strong>«Abrir PDF»</strong> y desde el navegador guárdalo o mándalo por WhatsApp como archivo adjunto; le sirve al cliente como ticket / orden final.</li>
+          <li>Con <strong>Vista del cliente</strong> le muestras la orden en tu pantalla tal como la vería él: estado, avance con historial, revisión de puntos solo en Servicio / Afinación, trabajos, totales y fotos, sin tus notas internas.</li>
           <li style="margin-top:.45rem">Con el <strong>link en vivo</strong> de cada orden (recuadro «Página de cliente con link único — en vivo desde Firebase») el cliente la abre desde su teléfono, ve los cambios en cuanto se sincronizan y <strong>aprueba o rechaza en Firestore</strong> con los botones de su página.</li>
         </ol>
       </div>
@@ -792,7 +794,8 @@ var GENERAL_CHECK_ITEMS = ["Motor (ruidos y fugas)","Transmisión / clutch","Fre
 var ORDER_STATUSES = ["Recibido","En diagnóstico","En reparación","Listo","Entregado"];
 function isGeneral(d){ return d && d.kind==="order" && d.orderType==="general"; }
 function typeLabel(d){ if(d && d.kind==="quote") return "Cotización"; return isGeneral(d) ? "General / Amplia" : "Servicio / Afinación"; }
-function checkItemsFor(d){ return isGeneral(d) ? GENERAL_CHECK_ITEMS : CHECK_ITEMS; }
+function hasInspection(d){ return d && d.kind==="order" && (d.orderType||"servicio")==="servicio"; }
+function checkItemsFor(d){ return hasInspection(d) ? CHECK_ITEMS : []; }
 var QUOTE_STATUSES = ["Borrador","Enviada","Aprobada","Rechazada"];
 
 /* ---------------- Estado ---------------- */
@@ -1184,8 +1187,9 @@ function updateTypeUI(d){
   var cs=document.getElementById("typeCardServicio"), cg=document.getElementById("typeCardGeneral");
   if(cs) cs.classList.toggle("on", isOrd && !isGeneral(d));
   if(cg) cg.classList.toggle("on", isGeneral(d));
+  var checkSec=document.getElementById("checkSection"); if(checkSec) checkSec.style.display = hasInspection(d) ? "" : "none";
   var ct=document.getElementById("checkPanelTitle");
-  if(ct) ct.innerHTML = isGeneral(d) ? 'Revisión amplia — 18 puntos <span class="sub">— motor, transmisión, eléctrico, prueba de manejo y más; toca cada punto para marcar Bien o A revisar</span>' : 'Revisión de recepción — Servicio / Afinación (10 puntos) <span class="sub">— toca cada punto para marcar Bien o A revisar</span>';
+  if(ct) ct.innerHTML = 'Revisión de recepción — Servicio / Afinación (10 puntos) <span class="sub">— toca cada punto para marcar Bien o A revisar</span>';
   var it=document.getElementById("itemsPanelTitle"); if(it) it.textContent = isGeneral(d) ? "Trabajos, mano de obra y refacciones — trabajo general" : "Trabajos y refacciones";
   var ih=document.getElementById("itemsPanelHint"); if(ih) ih.textContent = isGeneral(d) ? "Plantillas para trabajos generales: reparaciones mayores, clutch, motor, suspensión y más. Separa mano de obra, refacciones y trabajos externos (torno, etc.) en conceptos distintos para que el cliente vea el desglose." : "Plantillas rápidas: toca una y sus trabajos con precio se agregan en segundos; ajusta el precio si hace falta.";
   var pill=document.getElementById("edKindPill");
@@ -1197,7 +1201,7 @@ function setOrderType(t){
   d.orderType = (t==="general"?"general":"servicio");
   d.updatedAt=Date.now(); save();
   updateTypeUI(d); renderChecklist(d); renderTemplates(); recalc();
-  toast(t==="general" ? "Orden General / Amplia: revisión de 18 puntos y campos de alcance activados." : "Orden de Servicio / Afinación: hoja de 10 puntos.");
+  toast(t==="general" ? "Orden General / Amplia: sin revisión de puntos; campos de alcance activados. Los datos de revisión guardados no se borran." : "Orden de Servicio / Afinación: hoja con revisión de 10 puntos.");
 }
 function getDoc(id){ for(var i=0;i<state.docs.length;i++) if(state.docs[i].id===id) return state.docs[i]; return null; }
 
@@ -1233,7 +1237,8 @@ function setVal(id,v){ document.getElementById(id).value = v==null?"":v; }
 function getVal(id){ return document.getElementById(id).value; }
 
 function renderChecklist(d){
-  var g=document.getElementById("checkGrid"); g.innerHTML="";
+  var g=document.getElementById("checkGrid"); if(!g) return; g.innerHTML="";
+  if(!hasInspection(d)) return;
   checkItemsFor(d).forEach(function(name){
     var st = (d.checklist||{})[name] || "";
     var b=document.createElement("button"); b.type="button"; b.className="chk "+st;
@@ -1394,13 +1399,15 @@ function shareText(d){
   if(d.kind==="quote" && d.valid) lines.push("Vigencia: "+fmtDate(d.valid));
   if(d.reason) lines.push("Motivo: "+d.reason);
   if(d.diag) lines.push("Diagnóstico: "+d.diag);
-  lines.push("");
-  lines.push(isGeneral(d) ? "*Revisión amplia — 18 puntos:*" : "*Revisión de recepción — puntos de inspección:*");
-  checkItemsFor(d).forEach(function(n){
-    var st=(d.checklist||{})[n]||"";
-    var label = st==="ok" ? "✓ Bien" : st==="warn" ? "⚠ A revisar" : "— Sin revisar";
-    lines.push("• "+n+": "+label);
-  });
+  if(hasInspection(d)){
+    lines.push("");
+    lines.push("*Revisión de recepción — Servicio / Afinación — puntos de inspección:*");
+    checkItemsFor(d).forEach(function(n){
+      var st=(d.checklist||{})[n]||"";
+      var label = st==="ok" ? "✓ Bien" : st==="warn" ? "⚠ A revisar" : "— Sin revisar";
+      lines.push("• "+n+": "+label);
+    });
+  }
   lines.push("");
   lines.push("*Trabajos y refacciones:*");
   if(d.items&&d.items.length){
@@ -1415,7 +1422,7 @@ function shareText(d){
   if(t.paid>0) lines.push("Pagado en total: "+money(t.paid));
   if(t.total>0) lines.push(t.paidFull ? "*✓ PAGADO por completo*" : "*Saldo por pagar: "+money(t.saldo)+"*");
   lines.push("");
-  lines.push("Tu hoja completa / ticket final en PDF te la adjunto en este mismo chat: trae todos los datos de la orden, la revisión completa de puntos, trabajos, totales y fotos. ¡Gracias por tu confianza!");
+  lines.push(hasInspection(d) ? "Tu hoja completa / ticket final en PDF te la adjunto en este mismo chat: trae todos los datos de la orden, la revisión completa de puntos, trabajos, totales y fotos. ¡Gracias por tu confianza!" : "Tu hoja completa / ticket final en PDF te la adjunto en este mismo chat: trae todos los datos, trabajos, totales y fotos. ¡Gracias por tu confianza!");
   return lines.join("\n");
 }
 function shareWhatsApp(d){
@@ -1648,9 +1655,9 @@ function buildClientPageHtml(d, logoDataUrl){
     +(d.diag?'<div class="note"><strong>Diagnóstico:</strong><br>'+esc(d.diag)+'</div>':"")
     +'</section>'
     +generalHtml
-    +'<section class="panel"><h2>'+(isGeneral(d)?"Revisión amplia — 18 puntos de inspección":"Revisión de recepción — 10 puntos de inspección")+'</h2>'
+    +(hasInspection(d) ? '<section class="panel"><h2>Revisión de recepción — Servicio / Afinación — 10 puntos de inspección</h2>'
     +'<div class="summary"><span>✓ '+counts.ok+' Bien</span><span>⚠ '+counts.warn+' A revisar</span><span>'+counts.none+' Sin revisar</span><span>Total: '+checks.length+' puntos</span></div>'
-    +'<div class="checkgrid">'+checkCards+'</div></section>'
+    +'<div class="checkgrid">'+checkCards+'</div></section>' : '')
     +'<section class="panel"><h2>Trabajos y costos</h2>'+itemsHtml
     +'<div class="totals" style="margin-top:10px"><div class="trow"><span>Subtotal</span><span>'+esc(money(t.sub))+'</span></div><div class="trow"><span>IVA (16%)</span><span>'+esc(money(t.iva))+'</span></div><div class="trow grand"><span>Total</span><span>'+esc(money(t.total))+'</span></div><div class="trow"><span>Anticipo</span><span>'+esc(money(t.adv))+'</span></div><div class="trow"><span>Pagado en total</span><span>'+esc(money(t.paid))+'</span></div><div class="trow saldo"><span>Saldo por pagar</span><span>'+esc(money(t.saldo))+'</span></div><div class="trow"><span>Estado de pago</span><span>'+(t.total>0?(t.paidFull?'<span class="paid">✓ PAGADO por completo</span>':"Pendiente"):"—")+'</span></div></div>'
     +'<h2 style="margin-top:16px">Abonos y pagos</h2>'+paysHtml
@@ -1739,12 +1746,13 @@ function openClientView(id){
       if(d.garantia) rows+="<p><strong>Garantía:</strong> "+esc(d.garantia)+"</p>";
       if(d.adicionales) rows+="<p><strong>Trabajos adicionales autorizados:</strong> "+esc(d.adicionales)+"</p>";
       document.getElementById("cv_general").innerHTML=rows||'<p class="hint">Sin detalle adicional registrado.</p>';
-      var cct=document.getElementById("cv_check_title"); if(cct) cct.textContent="Revisión amplia — 18 puntos de inspección";
     } else {
       genPanel.style.display="none";
-      var cct2=document.getElementById("cv_check_title"); if(cct2) cct2.textContent="Revisión de recepción — puntos de inspección";
     }
   }
+  var checkPanel=document.getElementById("cv_check_panel");
+  if(checkPanel) checkPanel.style.display = hasInspection(d) ? "" : "none";
+  var cctT=document.getElementById("cv_check_title"); if(cctT && hasInspection(d)) cctT.textContent="Revisión de recepción — Servicio / Afinación — puntos de inspección";
   var st=document.getElementById("cv_status"); st.textContent=d.status; st.className="pill "+statusClass(d.status);
   document.getElementById("cv_vehicle").innerHTML =
     "<strong>"+esc(vehicleLine(d))+"</strong>"+(d.plates?" · Placas "+esc(d.plates):"")+(d.color?" · "+esc(d.color):"")+
@@ -1874,7 +1882,7 @@ function printDoc(id){
   }).join("");
   var qrSheetData = qrDataUrlFor(d, 440);
   var qrSheetHtml = qrSheetData
-    ? '<div class="qr-print"><img src="'+qrSheetData+'" alt="Código QR — Escanea para ver tu orden" /><div><strong style="font-size:1.05rem">Escanea para ver tu orden</strong><br>Apunta la cámara de tu teléfono a este código QR y se abre esta orden en vivo desde Firebase, con el avance, la revisión completa, los trabajos y los totales actualizados.<br><span style="font-size:.76rem;color:#444;word-break:break-all">'+esc(publicPageUrl(d))+'</span></div></div>'
+    ? '<div class="qr-print"><img src="'+qrSheetData+'" alt="Código QR — Escanea para ver tu orden" /><div><strong style="font-size:1.05rem">Escanea para ver tu orden</strong><br>Apunta la cámara de tu teléfono a este código QR y se abre esta orden en vivo desde Firebase, con el avance, los trabajos y los totales actualizados.<br><span style="font-size:.76rem;color:#444;word-break:break-all">'+esc(publicPageUrl(d))+'</span></div></div>'
     : "";
   var itemsTable = itemsRows ? '<table><tr><th>Concepto</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th></tr>'+itemsRows+'</table>' : '<p>Sin conceptos registrados todavía.</p>';
   document.getElementById("printSheet").innerHTML =
@@ -1887,7 +1895,7 @@ function printDoc(id){
     '<div><strong>Fecha de ingreso:</strong> '+esc(fmtDate(d.date))+'</div><div><strong>Estado:</strong> '+esc(d.status)+'</div>'+(d.kind==="quote"&&d.valid?'<div><strong>Vigencia:</strong> '+esc(fmtDate(d.valid))+'</div>':"")+'</div>'+
     '<h3>Motivo de ingreso / lo que reporta el cliente</h3><p>'+(d.reason?esc(d.reason):"— Sin motivo registrado —")+'</p>'+
     (isGeneral(d) ? '<h3>Trabajo general — alcance amplio</h3><div class="grid">'+(d.categoria?'<div><strong>Categoría:</strong> '+esc(d.categoria)+'</div>':"")+(d.prioridad?'<div><strong>Prioridad:</strong> '+esc(d.prioridad)+'</div>':"")+(d.fechaPrometida?'<div><strong>Fecha prometida:</strong> '+esc(fmtDate(d.fechaPrometida))+'</div>':"")+(d.tiempoEstimado?'<div><strong>Tiempo estimado:</strong> '+esc(d.tiempoEstimado)+'</div>':"")+(d.garantia?'<div><strong>Garantía:</strong> '+esc(d.garantia)+'</div>':"")+'</div>'+(d.trabajoSolicitado?'<p><strong>Trabajo solicitado:</strong> '+esc(d.trabajoSolicitado)+'</p>':"")+(d.alcance?'<p><strong>Alcance del trabajo:</strong> '+esc(d.alcance)+'</p>':"")+(d.adicionales?'<p><strong>Trabajos adicionales autorizados:</strong> '+esc(d.adicionales)+'</p>':"") : "")+
-    '<h3>'+(isGeneral(d)?"Revisión amplia — 18 puntos (completa)":"Revisión de recepción — puntos de inspección (completa)")+'</h3><p style="margin:0 0 6px;color:#333">'+esc(chkSummary)+'</p><table><tr><th>Punto de inspección</th><th style="width:150px">Estado</th></tr>'+chkRows+'</table>'+
+    (hasInspection(d) ? '<h3>Revisión de recepción — Servicio / Afinación — puntos de inspección (completa)</h3><p style="margin:0 0 6px;color:#333">'+esc(chkSummary)+'</p><table><tr><th>Punto de inspección</th><th style="width:150px">Estado</th></tr>'+chkRows+'</table>' : '')+
     '<h3>Diagnóstico</h3><p>'+(d.diag?esc(d.diag):"— Sin diagnóstico registrado —")+'</p>'+
     '<h3>Trabajos y refacciones</h3>'+itemsTable+
     '<table style="margin-top:8px"><tr><td></td><td class="n" style="width:220px">Subtotal: <strong>'+money(t.sub)+'</strong></td></tr>'+
@@ -1904,7 +1912,7 @@ function printDoc(id){
     (d.kind==="order" ? '<h3>Avance del trabajo: '+(Number(d.progress)||0)+'%</h3><div class="pbar"><i style="width:'+(Number(d.progress)||0)+'%"></i></div>'+(d.progressNote?'<p><strong>Nota de avance:</strong> '+esc(d.progressNote)+'</p>':"")+(histRows?'<table><tr><th>Fecha</th><th>Avance</th><th>Nota</th></tr>'+histRows+'</table>':"") : "")+
     (photosHtml?'<h3>Fotos — recepción, daños, trabajo y entrega</h3><div class="pphotos">'+photosHtml+'</div>':'<h3>Fotos</h3><p>Sin fotos registradas en esta orden.</p>')+
     '<div class="signs"><div>'+esc(d.signShop||"")+'<br>Recibió (taller)</div><div>'+esc(d.signClient||"")+'<br>Autorizó (cliente)</div><div>'+esc(d.signDeliver||"")+'<br>Entregó</div></div>'+
-    '<div class="ticket-foot">GARAGE ASR — Mecánica Automotriz · Este documento es la hoja completa y ticket final de la orden '+esc(d.folio)+'.<br>Conserva este PDF: contiene la revisión completa de puntos, diagnóstico, trabajos, totales y fotos tal como quedaron registrados en el taller.'+(state.settings.phone?' · Tel. '+esc(state.settings.phone):'')+(state.settings.address?' · '+esc(state.settings.address):'')+'</div>';
+    '<div class="ticket-foot">GARAGE ASR — Mecánica Automotriz · Este documento es la hoja completa y ticket final de la orden '+esc(d.folio)+'.<br>Conserva este PDF: contiene '+(hasInspection(d)?'la revisión completa de puntos, ':'')+'diagnóstico, trabajos, totales y fotos tal como quedaron registrados en el taller.'+(state.settings.phone?' · Tel. '+esc(state.settings.phone):'')+(state.settings.address?' · '+esc(state.settings.address):'')+'</div>';
   document.getElementById("sheetBox").innerHTML = document.getElementById("printSheet").innerHTML;
   var lq = document.getElementById("linkQrSheet");
   if(lq){
@@ -2231,8 +2239,9 @@ function generateOrderPdf(d){
       if(d.garantia) L.para("Garantía: "+d.garantia);
       if(d.adicionales) L.para("Trabajos adicionales autorizados: "+d.adicionales);
     }
-    /* Revisión según tipo */
-    L.heading(isGeneral(d) ? "Revisión amplia — 18 puntos de inspección" : "Revisión de recepción — 10 puntos de inspección");
+    /* Revisión de puntos: solo en órdenes de Servicio / Afinación */
+    if(hasInspection(d)){
+    L.heading("Revisión de recepción — Servicio / Afinación — 10 puntos de inspección");
     L.para(chkCounts.ok+" bien · "+chkCounts.warn+" a revisar · "+chkCounts.none+" sin revisar",
       {size:8.5,color:PDF_GRAY});
     var inspColW=PDF_CW/2-8;
@@ -2250,6 +2259,7 @@ function generateOrderPdf(d){
       drawPoint(PDF_M, pdfChecks[ii]);
       drawPoint(PDF_M+inspColW+16, pdfChecks[ii+pdfChecks.length/2]);
       L.y+=14.5;
+    }
     }
     if(d.kind==="quote"&&(d.status==="Aprobada"||d.status==="Rechazada")){
       L.gap(2);
@@ -2348,7 +2358,7 @@ function generateOrderPdf(d){
       L.add({kind:"image",key:qrPdfKey,x:PDF_M,y:qrY,w:104,h:104});
       var qrTx = PDF_M + 118;
       L.add({kind:"text",x:qrTx,y:qrY+16,text:"Escanea para ver tu orden",size:13,bold:true,color:PDF_INK});
-      var qrLines = pdfWrap("Apunta la cámara de tu teléfono a este código QR y se abre esta orden en vivo desde Firebase, con el avance, la revisión, los trabajos y los totales actualizados.", 9.5, false, PDF_CW - 118);
+      var qrLines = pdfWrap(hasInspection(d) ? "Apunta la cámara de tu teléfono a este código QR y se abre esta orden en vivo desde Firebase, con el avance, la revisión, los trabajos y los totales actualizados." : "Apunta la cámara de tu teléfono a este código QR y se abre esta orden en vivo desde Firebase, con el avance, los trabajos y los totales actualizados.", 9.5, false, PDF_CW - 118);
       qrLines.forEach(function(line, i){ L.add({kind:"text",x:qrTx,y:qrY+36+i*14,text:line,size:9.5,bold:false,color:PDF_INK}); });
       var qrUrlLines = pdfWrap(publicPageUrl(d), 7.5, false, PDF_CW - 118);
       qrUrlLines.forEach(function(line, i){ L.add({kind:"text",x:qrTx,y:qrY+36+qrLines.length*14+8+i*10,text:line,size:7.5,bold:false,color:PDF_GRAY}); });
@@ -2787,7 +2797,7 @@ document.getElementById("tabQuotes").addEventListener("click",function(){ listKi
 document.getElementById("search").addEventListener("input",function(){ searchText=this.value; renderList(); });
 document.getElementById("btnNew").addEventListener("click",function(){
   if(listKind==="quote"){ var dq=newDoc("quote"); openEditor(dq.id); return; }
-  showModal("¿Qué tipo de orden quieres crear?","Servicio / Afinación es la hoja que ya tienes: rápida, para mantenimiento y servicios programados, con revisión de 10 puntos. General / Amplia es para reparaciones y trabajos de todo tipo: revisión de 18 puntos, categoría, alcance del trabajo, fecha prometida y garantía.",[
+  showModal("¿Qué tipo de orden quieres crear?","Servicio / Afinación es la hoja que ya tienes: rápida, para mantenimiento y servicios programados, con revisión de 10 puntos. General / Amplia es para reparaciones y trabajos de todo tipo: sin revisión de puntos, con categoría, alcance del trabajo, fecha prometida y garantía. Las cotizaciones tampoco llevan revisión de puntos.",[
     {label:"Cancelar"},
     {label:"Servicio / Afinación", fn:function(){ var d1=newDoc("order","servicio"); openEditor(d1.id); }},
     {label:"General / Amplia", cls:"accent", fn:function(){ var d2=newDoc("order","general"); openEditor(d2.id); }}
@@ -2895,7 +2905,7 @@ document.getElementById("btnPdfDlClient").addEventListener("click",function(){ p
 document.getElementById("btnPdfShareClient").addEventListener("click",function(){ pdfRun("share"); });
 document.getElementById("btnShareClient").addEventListener("click",function(){
   var d=getDoc(currentId); if(!d) return;
-  showModal("Compartir con "+(d.client||"el cliente"),"Elige cómo compartir esta orden. Con «Descargar PDF» (en esta vista o en la hoja completa) generas el archivo con TODOS los datos: revisión completa según el tipo (10 puntos en Servicio, 18 en General), diagnóstico, trabajos, totales, avance y fotos, y sirve como ticket final; con «Abrir PDF» lo abres para guardarlo o enviarlo por WhatsApp como archivo. El mensaje de WhatsApp también incluye la revisión de puntos.",[
+  showModal("Compartir con "+(d.client||"el cliente"),"Elige cómo compartir esta orden. Con «Descargar PDF» (en esta vista o en la hoja completa) generas el archivo con TODOS los datos: revisión de 10 puntos solo en órdenes de Servicio / Afinación (en cotizaciones y en General / Amplia no aparece), diagnóstico, trabajos, totales, avance y fotos, y sirve como ticket final; con «Abrir PDF» lo abres para guardarlo o enviarlo por WhatsApp como archivo. El mensaje de WhatsApp incluye la revisión de puntos solo en Servicio / Afinación.",[
     {label:"Cancelar"},
     {label:"Copiar resumen", fn:function(){ copySummary(d); }},
     {label:"WhatsApp", cls:"wa", fn:function(){ shareWhatsApp(d); }}
@@ -3074,7 +3084,7 @@ function renderLiveClient(d){
     + (d.diag ? '<div class="note-box" style="margin-top:.6rem"><strong>Diagnóstico:</strong><br>' + esc(d.diag) + '</div>' : "")
     + '</div>'
     + generalHtml
-    + '<div class="panel"><h2>' + (isGeneral(d) ? "Revisión amplia — 18 puntos de inspección" : "Revisión de recepción — puntos de inspección") + '</h2><div class="check-summary"><span>✓ ' + counts.ok + ' Bien</span><span>⚠ ' + counts.warn + ' A revisar</span><span>' + counts.none + ' Sin revisar</span><span>Total: ' + checks.length + ' puntos</span></div><div class="check-view">' + checkHtml + '</div></div>'
+    + (hasInspection(d) ? '<div class="panel"><h2>Revisión de recepción — Servicio / Afinación — puntos de inspección</h2><div class="check-summary"><span>✓ ' + counts.ok + ' Bien</span><span>⚠ ' + counts.warn + ' A revisar</span><span>' + counts.none + ' Sin revisar</span><span>Total: ' + checks.length + ' puntos</span></div><div class="check-view">' + checkHtml + '</div></div>' : '')
     + '<div class="panel"><h2>Trabajos y costos</h2>' + itemsHtml
     + '<div class="totals" style="margin-top:.8rem"><div class="trow"><span>Subtotal</span><span>' + esc(money(t.sub)) + '</span></div><div class="trow"><span>IVA (16%)</span><span>' + esc(money(t.iva)) + '</span></div><div class="trow grand"><span>Total</span><span>' + esc(money(t.total)) + '</span></div><div class="trow"><span>Anticipo</span><span>' + esc(money(t.adv)) + '</span></div><div class="trow"><span>Pagado en total</span><span>' + esc(money(t.paid)) + '</span></div><div class="trow saldo"><span>Saldo por pagar</span><span>' + esc(money(t.saldo)) + '</span></div><div class="trow"><span>Estado de pago</span><span>' + (t.total > 0 ? (t.paidFull ? '<strong style="color:var(--ok)">✓ PAGADO por completo</strong>' : "Pendiente") : "—") + '</span></div></div>'
     + '<h2 style="margin-top:1rem">Abonos y pagos</h2>' + paysHtml + '</div>'
