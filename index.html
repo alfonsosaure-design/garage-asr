@@ -500,7 +500,7 @@
 
       <div class="panel" id="panelClientPage">
         <h2>Página de cliente con link único — en vivo desde Firebase <span class="sub">— como la de MiTallerControl, una página solo para esta orden</span></h2>
-        <p class="hint" style="margin-top:-.4rem">Esta orden se guarda sola en <strong>Firestore</strong> (colección <code>ordenes</code>, documento = su código único) con todo: cliente, vehículo, tipo Servicio/Afinación o General/Amplia, estado, seguimiento con fecha y hora, revisión de 10 puntos solo en órdenes de Servicio / Afinación (en cotizaciones y en General / Amplia no se muestra), trabajos, totales, abonos, saldo, fotos y citas. El link de abajo abre la orden <strong>en vivo</strong>: si cambias el avance, un trabajo o un abono, el cliente lo ve actualizado sin que subas nada. Y sus botones <strong>Aprobar</strong> y <strong>Rechazar</strong> registran la respuesta <strong>en Firestore</strong> — a ti te llega aquí a la app — además de poder avisarte por WhatsApp. <strong>Para la vista previa de WhatsApp</strong> sí necesitas la página de esta orden: genera el archivo con el botón naranja de abajo, súbelo a GitHub en la carpeta <code>presupuesto/</code> y comparte su link; esa página trae la tarjeta con logo, folio, total y cliente, y al abrirla lleva a la orden en vivo desde Firebase.</p>
+        <p class="hint" style="margin-top:-.4rem">Esta orden se guarda sola en <strong>Firestore</strong> (colección <code>ordenes</code>, documento = su código único) con todo: cliente, vehículo, tipo Servicio/Afinación o General/Amplia, estado, seguimiento con fecha y hora, revisión de 10 puntos solo en órdenes de Servicio / Afinación (en cotizaciones y en General / Amplia no se muestra), trabajos, totales, abonos, saldo, fotos y citas. El link de abajo abre la orden <strong>en vivo</strong>: si cambias el avance, un trabajo o un abono, el cliente lo ve actualizado sin que subas nada. Solo en las <strong>cotizaciones</strong>, sus botones <strong>Aprobar</strong> y <strong>Rechazar</strong> registran la respuesta <strong>en Firestore</strong> — a ti te llega aquí a la app — además de poder avisarte por WhatsApp. En las <strong>órdenes de servicio</strong> (Servicio / Afinación y General / Amplia) el cliente <strong>no</strong> ve botones de aprobación: solo el seguimiento y los datos de su orden. <strong>Para la vista previa de WhatsApp</strong> sí necesitas la página de esta orden: genera el archivo con el botón naranja de abajo, súbelo a GitHub en la carpeta <code>presupuesto/</code> y comparte su link; esa página trae la tarjeta con logo, folio, total y cliente, y al abrirla lleva a la orden en vivo desde Firebase.</p>
         <div class="pagelink-box">
           <div style="font-size:.8rem;font-weight:700;color:var(--ink2)">CÓDIGO ÚNICO DE ESTA ORDEN (ID EN FIRESTORE)</div>
           <div class="code" id="pageCodeText">—</div>
@@ -539,7 +539,7 @@
             <li><strong>Manda el link:</strong> toca <strong>«Copiar link»</strong> o <strong>«Enviar link por WhatsApp al cliente»</strong>. Queda así: <code>alfonsosaure-design.github.io/garage-asr/presupuesto/&lt;código&gt;.html</code></li>
             <li><strong>Ajuste único en GitHub (solo la primera vez):</strong> para que ese link abra algo, sube <strong>una sola vez</strong> el archivo actualizado de esta app a tu repositorio <strong>github.com/alfonsosaure-design/garage-asr</strong> con el nombre <code>404.html</code> en la raíz (además de guardarlo como la app que ya usas). GitHub Pages muestra ese archivo cuando el cliente abre <code>presupuesto/&lt;código&gt;.html</code>, y la app lee el código del link y trae la orden en vivo desde Firestore. Ese paso se hace <strong>una vez para todos los clientes</strong>, no por orden.</li>
             <li><strong>Si la orden cambia</strong> (avance, otro trabajo, un abono): no haces nada en GitHub. Guardas en la app, se sincroniza a Firestore y el cliente ve lo nuevo en el mismo link.</li>
-            <li><strong>Aprobación del cliente:</strong> en su página, <strong>Aprobar / Rechazar</strong> se guarda en Firestore con fecha y hora; la cotización cambia a Aprobada o Rechazada aquí en tu app en cuanto haya conexión.</li>
+            <li><strong>Aprobación del cliente (solo cotizaciones):</strong> en su página, <strong>Aprobar / Rechazar</strong> solo aparece cuando el documento es una cotización o presupuesto, y se guarda en Firestore con fecha y hora; la cotización cambia a Aprobada o Rechazada aquí en tu app en cuanto haya conexión. En las órdenes de servicio el cliente solo ve el seguimiento y los datos, sin botones de aprobación.</li>
             <li><strong>Vista previa en WhatsApp:</strong> el link en vivo solo puede no mostrar tarjeta, porque GitHub responde con la página 404 y WhatsApp no la lee. Por eso, para compartir por WhatsApp, toca arriba <strong>«Generar página con vista previa para WhatsApp (.html)»</strong>: descarga un archivo <code>&lt;código&gt;.html</code> con solo esta orden, con las etiquetas Open Graph del logo de Garage ASR (icon-512.png), el título <strong>«Presupuesto Garage ASR»</strong>, el texto <em>«Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.»</em> y, cuando estén disponibles, el folio, el total y el nombre del cliente. Súbelo a GitHub en la carpeta <code>presupuesto/</code>, deja en la raíz el <code>icon-512.png</code> que ya tienes, espera 1–2 minutos y comparte ese link: WhatsApp mostrará la tarjeta y, al abrirla, la página redirige a la orden en vivo desde Firebase. WhatsApp a veces tarda en refrescar la vista previa de un link que ya se compartió antes.</li>
           </ol>
           <p class="hint">Tu base de datos está en <strong>modo de prueba</strong>: Firebase lo cierra a los 30 días si no ajustas las reglas. Antes de que venza, en la consola de Firebase → Firestore Database → Reglas, déjalas en lectura/escritura para la colección <code>ordenes</code> y <code>citas</code>, o pide ayuda para dejarlas fijas.</p>
@@ -737,7 +737,7 @@
       </div>
       <div class="panel">
         <h2>Sesión del taller — Firebase Authentication</h2>
-        <p class="hint" style="margin-top:0">Estás dentro como <strong id="settingsAuthEmail">—</strong>. Solo esta cuenta (<strong>alfonsosaure@gmail.com</strong>) puede crear, editar y guardar órdenes, cotizaciones, citas y pagos en Firestore. El cliente no inicia sesión: abre su link, lee solo su orden en vivo y puede aprobar o rechazar. Tu sesión se mantiene al cerrar y abrir la app.</p>
+        <p class="hint" style="margin-top:0">Estás dentro como <strong id="settingsAuthEmail">—</strong>. Solo esta cuenta (<strong>alfonsosaure@gmail.com</strong>) puede crear, editar y guardar órdenes, cotizaciones, citas y pagos en Firestore. El cliente no inicia sesión: abre su link y lee solo su documento en vivo; solo en las cotizaciones puede aprobar o rechazar, en las órdenes solo ve el seguimiento y los datos. Tu sesión se mantiene al cerrar y abrir la app.</p>
         <div class="kbd-btns">
           <button class="btn danger" id="btnLogoutSettings" type="button">Cerrar sesión del taller</button>
         </div>
@@ -797,12 +797,12 @@ service cloud.firestore {
           <li style="margin-bottom:.45rem">Abre la orden y toca <strong>Compartir por WhatsApp</strong>: se abre WhatsApp con el resumen ya escrito (folio, vehículo, estado, avance, revisión de puntos solo en Servicio / Afinación, total y saldo) listo para enviar al teléfono del cliente que guardaste.</li>
           <li style="margin-bottom:.45rem">Para que vea <strong>todos los datos</strong>, abre la <strong>Hoja completa / Ticket final (PDF)</strong> y toca <strong>«Descargar PDF»</strong>: se genera el archivo con la revisión de 10 puntos solo si es orden de Servicio / Afinación (en cotizaciones y en General / Amplia no aparece), diagnóstico, trabajos, totales, avance, fotos y firmas. Si no se descarga solo, toca <strong>«Abrir PDF»</strong> y desde el navegador guárdalo o mándalo por WhatsApp como archivo adjunto; le sirve al cliente como ticket / orden final.</li>
           <li>Con <strong>Vista del cliente</strong> le muestras la orden en tu pantalla tal como la vería él: estado, avance con historial, revisión de puntos solo en Servicio / Afinación, trabajos, totales y fotos, sin tus notas internas.</li>
-          <li style="margin-top:.45rem">Con el <strong>link en vivo</strong> de cada orden (recuadro «Página de cliente con link único — en vivo desde Firebase») el cliente la abre desde su teléfono, ve los cambios en cuanto se sincronizan y <strong>aprueba o rechaza en Firestore</strong> con los botones de su página.</li>
+          <li style="margin-top:.45rem">Con el <strong>link en vivo</strong> de cada documento (recuadro «Página de cliente con link único — en vivo desde Firebase») el cliente lo abre desde su teléfono y ve los cambios en cuanto se sincronizan; <strong>solo en las cotizaciones aprueba o rechaza en Firestore</strong> con los botones de su página — en las órdenes de servicio esos botones no aparecen.</li>
         </ol>
       </div>
       <div class="panel">
         <h2>Link del cliente en vivo — Firebase Firestore</h2>
-        <p class="hint" style="margin-top:0">Cada orden y cotización tiene su <strong>código único tipo UUID</strong>, igual que el ejemplo de MiTallerControl, y se guarda en <strong>Firestore</strong> en la colección <code>ordenes</code> con ese código como nombre del documento. La página del cliente <strong>lee la orden en vivo desde Firestore</strong>: no se sube ningún archivo por cliente, y los botones <strong>Aprobar / Rechazar</strong> registran la respuesta en Firestore, no solo por WhatsApp.</p>
+        <p class="hint" style="margin-top:0">Cada orden y cotización tiene su <strong>código único tipo UUID</strong>, igual que el ejemplo de MiTallerControl, y se guarda en <strong>Firestore</strong> en la colección <code>ordenes</code> con ese código como nombre del documento. La página del cliente <strong>lee la orden en vivo desde Firestore</strong>: no se sube ningún archivo por cliente, y solo en las cotizaciones los botones <strong>Aprobar / Rechazar</strong> registran la respuesta en Firestore, no solo por WhatsApp; en las órdenes de servicio no aparecen.</p>
         <ol class="steps">
           <li>Abre la orden o cotización y baja al recuadro <strong>«Página de cliente con link único — en vivo desde Firebase»</strong> (o toca <strong>«Página de cliente»</strong> arriba). Ahí ves su código, su link y si ya está sincronizada.</li>
           <li>Toca <strong>«Sincronizar y activar link en vivo»</strong> si quieres forzar la subida en ese momento; en realidad cada guardado se sincroniza solo cuando hay internet.</li>
@@ -1020,7 +1020,7 @@ function doLogout(){
   else done();
 }
 var fbSyncTimer = null, fbSyncing = false;
-var clientMode = false, clientCode = "";
+var clientMode = false, clientCode = "", liveDocKind = "";
 var fbSyncedStamp = {};
 try{ fbSyncedStamp = JSON.parse(localStorage.getItem("garage_asr_fb_sync") || "{}") || {}; }catch(e){ fbSyncedStamp = {}; }
 function fbPersistStamps(){ try{ localStorage.setItem("garage_asr_fb_sync", JSON.stringify(fbSyncedStamp)); }catch(e){} }
@@ -1821,7 +1821,7 @@ function buildClientPageHtml(d, logoDataUrl){
     +"footer{color:#55585e;font-size:13px;text-align:center;margin-top:18px;line-height:1.6}.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}";
   var ogImage="https://alfonsosaure-design.github.io/garage-asr/icon-512.png";
   var ogTitle=((isQuote?"Presupuesto Garage ASR":"Orden de servicio Garage ASR")+(d.folio?" — "+d.folio:"")+(d.client?" — "+d.client:""));
-  var ogDesc=("Te compartimos "+(isQuote?"el presupuesto":"tu orden")+" de Garage ASR"+(d.folio?" "+d.folio:"")+(d.client?" para "+d.client:"")+" por "+money(t.total)+". Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.");
+  var ogDesc=("Te compartimos "+(isQuote?"el presupuesto":"tu orden")+" de Garage ASR"+(d.folio?" "+d.folio:"")+(d.client?" para "+d.client:"")+" por "+money(t.total)+". "+(isQuote?"Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.":"Revisa el seguimiento de tu orden y sigue el avance de tu servicio."));
   var html="<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
     +"<title>"+esc(ogTitle)+"</title>\n"
     +"<meta name=\"description\" content=\""+esc(ogDesc)+"\">\n"
@@ -1853,8 +1853,8 @@ function buildClientPageHtml(d, logoDataUrl){
     +'<h2 style="margin-top:16px">Abonos y pagos</h2>'+paysHtml
     +'</section>'
     +'<section class="panel"><h2>Fotos de tu vehículo</h2>'+photosHtml+'</section>'
-    +'<section class="panel"><h2>'+(isQuote?"¿Apruebas esta cotización?":"Confirma con el taller")+'</h2><p class="hint" style="margin-top:-4px">'+(isQuote?"Si estás de acuerdo con los trabajos y el total, toca <strong>Aprobar</strong>: se abre WhatsApp con un mensaje ya escrito para Garage ASR avisando tu aprobación. Si no estás de acuerdo, toca <strong>Rechazar</strong> y el mensaje dirá que la rechazas. Nada se aprueba solo: el mensaje lo envías tú desde tu WhatsApp.":"Toca un botón para escribirle al taller por WhatsApp con un mensaje ya listo sobre esta orden.")+'</p>'
-    +'<div class="actions"><a class="abtn ok" href="'+esc(waLinkToShop(approveText))+'" target="_blank" rel="noopener">✓ Aprobar por WhatsApp</a><a class="abtn no" href="'+esc(waLinkToShop(rejectText))+'" target="_blank" rel="noopener">Rechazar por WhatsApp</a></div></section>'
+    +(isQuote?'<section class="panel"><h2>¿Apruebas esta cotización?</h2><p class="hint" style="margin-top:-4px">Si estás de acuerdo con los trabajos y el total, toca <strong>Aprobar</strong>: se abre WhatsApp con un mensaje ya escrito para Garage ASR avisando tu aprobación. Si no estás de acuerdo, toca <strong>Rechazar</strong> y el mensaje dirá que la rechazas. Nada se aprueba solo: el mensaje lo envías tú desde tu WhatsApp.</p>'
+    +'<div class="actions"><a class="abtn ok" href="'+esc(waLinkToShop(approveText))+'" target="_blank" rel="noopener">✓ Aprobar por WhatsApp</a><a class="abtn no" href="'+esc(waLinkToShop(rejectText))+'" target="_blank" rel="noopener">Rechazar por WhatsApp</a></div></section>':"")
     +(qrStaticData?'<section class="panel" style="text-align:center"><h2>Escanea para ver tu orden</h2><img src="'+qrStaticData+'" alt="Código QR de tu orden" style="width:180px;height:180px"><p class="hint">Este código abre el link en vivo de tu orden: '+esc(url)+'</p></section>':"")
     +'<footer>GARAGE ASR — Mecánica Automotriz'+(contactLine?"<br>"+esc(contactLine):"")+'<br>Folio '+esc(d.folio)+' · Código de esta página:<br><span class="code">'+esc(code)+'</span><br><span class="code">'+esc(url)+'</span></footer>'
     +"</div>\n</body>\n</html>";
@@ -1993,7 +1993,7 @@ function waPageLink(){
   var t=totals(d);
   var url=publicPageUrl(d);
   var kindWord=d.kind==="quote"?"presupuesto":"orden";
-  var txt="Hola "+(d.client||"")+", te compartimos "+(d.kind==="quote"?"el presupuesto":"tu orden")+" de *Garage ASR*"+(d.folio?" *"+d.folio+"*":"")+" por un total de *"+money(t.total)+"*.\n\nRevisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio:\n"+url+"\n\n¡Gracias por confiar en nosotros! 🔧";
+  var txt="Hola "+(d.client||"")+", te compartimos "+(d.kind==="quote"?"el presupuesto":"tu orden")+" de *Garage ASR*"+(d.folio?" *"+d.folio+"*":"")+" por un total de *"+money(t.total)+"*.\n\n"+(d.kind==="quote"?"Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio:":"Revisa el seguimiento de tu orden y sigue el avance de tu servicio:")+"\n"+url+"\n\n¡Gracias por confiar en nosotros! 🔧";
   var ph=digits(d.phone); if(ph&&ph.length===10) ph="52"+ph;
   window.open("https://wa.me/"+(ph?ph:"")+"?text="+encodeURIComponent(txt),"_blank");
   toast(ph?"Abriendo WhatsApp con el link de la "+kindWord+" para "+d.client+"…":"Abriendo WhatsApp: elige el chat del cliente para enviarle el link.");
@@ -3226,7 +3226,7 @@ document.getElementById("btnSaveTemplate").addEventListener("click",function(){
   if(save()){ document.getElementById("tplName").value=""; renderTemplates(); toast("Plantilla «"+name+"» guardada."); }
 });
 document.getElementById("btnApproveQuote").addEventListener("click",function(){
-  var d=getDoc(currentId); if(!d) return;
+  var d=getDoc(currentId); if(!d || d.kind!=="quote") return;
   d.status="Aprobada"; d.approvedAt=nowISO(); d.approval={decision:"Aprobada", at:nowISO(), source:"app-taller"};
   if(!Array.isArray(d.statusHist)) d.statusHist=[];
   d.statusHist.push({status:"Aprobada", at:nowISO()});
@@ -3234,7 +3234,7 @@ document.getElementById("btnApproveQuote").addEventListener("click",function(){
   toast("Cotización "+d.folio+" aprobada ✓");
 });
 document.getElementById("btnRejectQuote").addEventListener("click",function(){
-  var d=getDoc(currentId); if(!d) return;
+  var d=getDoc(currentId); if(!d || d.kind!=="quote") return;
   showModal("Rechazar cotización","La cotización "+d.folio+" quedará marcada como rechazada. ¿Continuar?",[
     {label:"Cancelar"},
     {label:"Rechazar", cls:"danger", fn:function(){
@@ -3284,7 +3284,7 @@ function updateSharePreview(d, code){
     var title = baseTitle + (folio ? " — " + folio : "") + (client ? " — " + client : "");
     var desc;
     if(d && (folio || client)){
-      desc = "Te compartimos " + (isQ ? "el presupuesto" : "tu orden") + " de Garage ASR" + (folio ? " " + folio : "") + (client ? " para " + client : "") + (totalTxt ? " por " + totalTxt : "") + ". Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.";
+      desc = "Te compartimos " + (isQ ? "el presupuesto" : "tu orden") + " de Garage ASR" + (folio ? " " + folio : "") + (client ? " para " + client : "") + (totalTxt ? " por " + totalTxt : "") + ". " + (isQ ? "Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio." : "Revisa el seguimiento de tu orden y sigue el avance de tu servicio.");
     } else {
       desc = "Te compartimos el presupuesto de Garage ASR. Revisa el seguimiento de tu orden, apruébalo aquí y sigue el avance de tu servicio.";
     }
@@ -3339,6 +3339,7 @@ function renderLiveClient(d){
   if(contact) contact.textContent = [(d.shop && d.shop.address) || "", (d.shop && d.shop.phone) || ""].filter(Boolean).join("   ");
   var t = totals(d);
   var isQuote = d.kind === "quote";
+  liveDocKind = d.kind || "order";
   var checks = checkItemsFor(d);
   var counts = { ok:0, warn:0, none:0 };
   var checkHtml = checks.map(function(n){
@@ -3380,7 +3381,7 @@ function renderLiveClient(d){
     if(rows) generalHtml = '<div class="panel"><h2>Detalle del trabajo general</h2>' + rows + '</div>';
   }
   var decisionHtml = "";
-  if(d.approval && d.approval.decision){
+  if(isQuote && d.approval && d.approval.decision){
     decisionHtml = '<p class="note-box" style="margin-bottom:.7rem">Tu respuesta ya quedó registrada: <strong>' + esc(d.approval.decision) + '</strong>' + (d.approval.at ? " · " + esc(fmtDateTime(d.approval.at)) : "") + '. Si necesitas cambiarla, toca el otro botón y se actualiza en el taller.</p>';
   }
   var waApprove = "Hola Garage ASR, soy " + (d.client || "el cliente") + ". ✅ APROBO " + (isQuote ? "la cotización " : "el trabajo de la orden ") + (d.folio || "") + " por un total de " + money(t.total) + " para mi " + vehicleLine(d) + ".";
@@ -3399,11 +3400,11 @@ function renderLiveClient(d){
     + '<div class="totals" style="margin-top:.8rem"><div class="trow"><span>Subtotal</span><span>' + esc(money(t.sub)) + '</span></div><div class="trow"><span>IVA (16%)</span><span>' + esc(money(t.iva)) + '</span></div><div class="trow grand"><span>Total</span><span>' + esc(money(t.total)) + '</span></div><div class="trow"><span>Anticipo</span><span>' + esc(money(t.adv)) + '</span></div><div class="trow"><span>Pagado en total</span><span>' + esc(money(t.paid)) + '</span></div><div class="trow saldo"><span>Saldo por pagar</span><span>' + esc(money(t.saldo)) + '</span></div><div class="trow"><span>Estado de pago</span><span>' + (t.total > 0 ? (t.paidFull ? '<strong style="color:var(--ok)">✓ PAGADO por completo</strong>' : "Pendiente") : "—") + '</span></div></div>'
     + '<h2 style="margin-top:1rem">Abonos y pagos</h2>' + paysHtml + '</div>'
     + (photosHtml ? '<div class="panel"><h2>Fotos de tu vehículo</h2><div class="photos">' + photosHtml + '</div></div>' : "")
-    + '<div class="panel"><h2>' + (isQuote ? "¿Apruebas esta cotización?" : "Confirma el trabajo con el taller") + '</h2>'
+    + (isQuote ? '<div class="panel"><h2>¿Apruebas esta cotización?</h2>'
     + decisionHtml
     + '<p class="hint" style="margin-top:-.3rem">Al tocar <strong>Aprobar</strong> o <strong>Rechazar</strong>, tu respuesta se <strong>guarda en el sistema del taller (Firestore) con fecha y hora</strong> al momento. Nada se aprueba solo.</p>'
     + '<p class="note-box" id="lc_decision_msg" style="display:none;margin-bottom:.7rem"></p>'
-    + '<div class="kbd-btns"><button class="btn accent" id="lcApprove" type="button">✓ Aprobar</button><button class="btn danger" id="lcReject" type="button">Rechazar</button><a class="btn wa" href="' + esc(lcShopWa(d, waApprove)) + '" target="_blank" rel="noopener">Avisar también por WhatsApp</a></div></div>'
+    + '<div class="kbd-btns"><button class="btn accent" id="lcApprove" type="button">✓ Aprobar</button><button class="btn danger" id="lcReject" type="button">Rechazar</button><a class="btn wa" href="' + esc(lcShopWa(d, waApprove)) + '" target="_blank" rel="noopener">Avisar también por WhatsApp</a></div></div>' : "")
     + '<div class="panel"><h2>Tu código QR</h2><div class="qr-box" style="margin:0"><div class="qr-imgwrap"><img id="lc_qr_img" alt="Código QR de tu orden: escanéalo para ver la orden en vivo" /></div><div class="qr-txt"><strong>Escanea para ver tu orden</strong><span class="hint">Guarda este código o imprímelo: al escanearlo vuelves directo a esta orden en vivo, con el avance más reciente del taller.</span><div class="qr-url">' + esc("https://alfonsosaure-design.github.io/garage-asr/presupuesto/" + clientCode + ".html") + '</div><div class="kbd-btns"><a class="btn accent" id="lc_qr_dl" href="#" download="QR-orden-Garage-ASR.png">Descargar QR (PNG)</a></div></div></div></div>'
     + '<p class="hint" style="text-align:center">Folio ' + esc(d.folio || "") + ' · Código de esta página: <span style="word-break:break-all">' + esc(clientCode) + '</span></p>';
   body.innerHTML = html;
@@ -3421,6 +3422,7 @@ function renderLiveClient(d){
   if(bR) bR.addEventListener("click", function(){ lcDecide("Rechazada"); });
 }
 function lcDecide(decision){
+  if(liveDocKind && liveDocKind !== "quote") { toast("Las órdenes de servicio no se aprueban: aquí solo ves el seguimiento y los datos de tu orden."); return; }
   if(!fbReady || !clientCode) { toast("Sin conexión por ahora. Revisa tu internet e inténtalo de nuevo."); return; }
   var msg = document.getElementById("lc_decision_msg");
   if(msg){ msg.style.display = ""; msg.textContent = "Guardando tu respuesta…"; }
@@ -3428,6 +3430,7 @@ function lcDecide(decision){
   ref.get().then(function(snap){
     if(!snap.exists) throw new Error("notfound");
     var data = snap.data();
+    if(data.kind !== "quote") throw new Error("notquote");
     var hist = Array.isArray(data.statusHist) ? data.statusHist.slice() : [];
     var at = new Date().toISOString();
     hist.push({ status: decision, at: at });
